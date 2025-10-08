@@ -295,7 +295,7 @@ if (isset($_SESSION['message'])) {
                                                     <i class="fas fa-file-pdf"></i>
                                                 </a>
                                                 <?php if ($vente['statut'] === 'validee'): ?>
-                                                    <a href="cancel.php?id=<?= $vente['id'] ?>" 
+                                                    <a href="delete.php?id=<?= $vente['id'] ?>" 
                                                        onclick="return confirm('Êtes-vous sûr de vouloir annuler cette vente ?')"
                                                        class="text-red-600 hover:text-red-900">
                                                         <i class="fas fa-times"></i>

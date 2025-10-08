@@ -133,7 +133,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     unset($_SESSION['panier']);
                     
                     $_SESSION['message'] = showAlert('Vente enregistrée avec succès', 'success');
-                    redirect('view.php?id=' . $vente_id);
+                    redirect('index.php');
                     
                 } catch (Exception $e) {
                     $db->rollback();

@@ -167,6 +167,40 @@ try {
         )
     ");
     
+
+
+
+    // -- Table pour les dettes clients
+    $pdo->exec("
+CREATE TABLE IF NOT EXISTS dettes_clients (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    client_id INT NOT NULL,
+    vente_id INT NULL,
+    montant_initial DECIMAL(10,2) NOT NULL,
+    montant_restant DECIMAL(10,2) NOT NULL,
+    date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    date_echeance DATE NULL,
+    statut ENUM('en_cours', 'partiellement_paye', 'paye', 'en_retard') DEFAULT 'en_cours',
+    notes TEXT,
+    FOREIGN KEY (client_id) REFERENCES clients(id),
+    FOREIGN KEY (vente_id) REFERENCES ventes(id)
+);
+
+-- Table pour les paiements des dettes
+CREATE TABLE IF NOT EXISTS paiements_dettes (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    dette_id INT NOT NULL,
+    montant DECIMAL(10,2) NOT NULL,
+    mode_paiement ENUM('especes', 'carte', 'cheque', 'virement') DEFAULT 'especes',
+    date_paiement TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    notes TEXT,
+    utilisateur_id INT NOT NULL,
+    FOREIGN KEY (dette_id) REFERENCES dettes_clients(id) ON DELETE CASCADE,
+    FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id)
+);
+    ");
+
+
     // Table caisses
     // $pdo->exec("
     //     CREATE TABLE IF NOT EXISTS caisses (

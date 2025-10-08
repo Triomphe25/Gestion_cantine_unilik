@@ -60,19 +60,56 @@ if ($produit_id) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fiche Stock - Coût Moyen Pondéré</title>
+    <title>Fiche Stock</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body class="bg-gray-100">
     <div class="flex h-screen">
-        <!-- Sidebar -->
-        <?php include __DIR__ . '/../../includes/sidebar.php'; ?>
 
+
+
+
+        <!-- Sidebar -->
+        <nav class="w-64 bg-gray-800 text-white">
+            <div class="p-4">
+                <h1 class="text-xl font-bold">Gestion cantine</h1>
+            </div>
+            <ul class="mt-4">
+                <li><a href="../../index.php" class="block px-4 py-2 hover:bg-gray-700"><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</a></li>
+                <li><a href="../produits/index.php" class="block px-4 py-2 hover:bg-gray-700"><i class="fas fa-box mr-2"></i>Produits</a></li>
+                <li><a href="../ventes/index.php" class="block px-4 py-2 hover:bg-gray-700"><i class="fas fa-cash-register mr-2"></i>Ventes</a></li>
+                <li><a href="../stock/index.php" class="block px-4 py-2 hover:bg-gray-700"><i class="fas fa-warehouse mr-2"></i>Stock</a></li>
+                <li><a href="../achats/index.php" class="block px-4 py-2 hover:bg-gray-700"><i class="fas fa-shopping-cart mr-2"></i>Achats</a></li>
+                
+                <!-- Menu Rapports -->
+                <li class="relative">
+                    <a href="index.php" class="block px-4 py-2 hover:bg-gray-700 bg-gray-700">
+                        <i class="fas fa-chart-bar mr-2"></i>Rapports
+                        <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                    </a>
+                    <!-- Sous-menu des rapports -->
+                    <ul class="ml-4 mt-1 space-y-1">
+                        <li><a href="fiche_stock.php" class="block px-4 py-2 hover:bg-gray-700 text-sm">
+                            <i class="fas fa-file-alt mr-2"></i>Fiche Stock 
+                        </a></li>
+                        <li><a href="ventes_journalieres.php" class="block px-4 py-2 hover:bg-gray-700 text-sm">
+                            <i class="fas fa-calendar-day mr-2"></i>Ventes Journalières
+                        </a></li>
+                        
+                        <li><a href="index.php" class="block px-4 py-2 hover:bg-gray-700 text-sm">
+                            <i class="fas fa-chart-pie mr-2"></i>Rapports Généraux
+                        </a></li>
+                    </ul>
+                </li>
+                
+                <li><a href="../../logout.php" class="block px-4 py-2 hover:bg-gray-700 text-red-300"><i class="fas fa-sign-out-alt mr-2"></i>Déconnexion</a></li>
+            </ul>
+        </nav>
         <!-- Main Content -->
         <div class="flex-1 overflow-y-auto p-6">
             <div class="mb-6">
-                <h2 class="text-2xl font-bold text-gray-800">Fiche Stock - Coût Moyen Pondéré</h2>
+                <h2 class="text-2xl font-bold text-gray-800">Fiche Stock</h2>
                 <p class="text-gray-600">Détail des stocks avec calcul du coût moyen</p>
             </div>
 

@@ -149,17 +149,12 @@ $produits_achetes = fetchAll($produits_achetes_query);
                     <!-- Sous-menu des rapports -->
                     <ul class="ml-4 mt-1 space-y-1">
                         <li><a href="fiche_stock.php" class="block px-4 py-2 hover:bg-gray-700 text-sm">
-                            <i class="fas fa-file-alt mr-2"></i>Fiche Stock CMP
+                            <i class="fas fa-file-alt mr-2"></i>Fiche Stock 
                         </a></li>
                         <li><a href="ventes_journalieres.php" class="block px-4 py-2 hover:bg-gray-700 text-sm">
                             <i class="fas fa-calendar-day mr-2"></i>Ventes Journalières
                         </a></li>
-                        <li><a href="../stock/bon_entree.php" class="block px-4 py-2 hover:bg-gray-700 text-sm">
-                            <i class="fas fa-sign-in-alt mr-2"></i>Bon d'Entrée
-                        </a></li>
-                        <li><a href="../stock/bon_sortie.php" class="block px-4 py-2 hover:bg-gray-700 text-sm">
-                            <i class="fas fa-sign-out-alt mr-2"></i>Bon de Sortie
-                        </a></li>
+                        
                         <li><a href="index.php" class="block px-4 py-2 hover:bg-gray-700 text-sm">
                             <i class="fas fa-chart-pie mr-2"></i>Rapports Généraux
                         </a></li>
