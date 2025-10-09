@@ -63,15 +63,30 @@ if ($produit_id) {
     <title>Fiche Stock</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #fiche-stock-print, #fiche-stock-print * {
+                visibility: visible;
+            }
+            #fiche-stock-print {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
 <body class="bg-gray-100">
     <div class="flex h-screen">
-
-
-
-
         <!-- Sidebar -->
-        <nav class="w-64 bg-gray-800 text-white">
+        <nav class="w-64 bg-gray-800 text-white no-print">
             <div class="p-4">
                 <h1 class="text-xl font-bold">Gestion cantine</h1>
             </div>
@@ -108,13 +123,13 @@ if ($produit_id) {
         </nav>
         <!-- Main Content -->
         <div class="flex-1 overflow-y-auto p-6">
-            <div class="mb-6">
+            <div class="mb-6 no-print">
                 <h2 class="text-2xl font-bold text-gray-800">Fiche Stock</h2>
                 <p class="text-gray-600">Détail des stocks avec calcul du coût moyen</p>
             </div>
 
             <!-- Filtres -->
-            <div class="bg-white rounded-lg shadow mb-6 p-4">
+            <div class="bg-white rounded-lg shadow mb-6 p-4 no-print">
                 <form method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Produit</label>
@@ -139,16 +154,18 @@ if ($produit_id) {
                         <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md">
                             <i class="fas fa-search mr-1"></i>Générer
                         </button>
-                        <button type="button" onclick="window.print()" class="px-4 py-2 bg-green-600 text-white rounded-md">
+                        <?php if ($produit_id && isset($fiche_stock)): ?>
+                        <button type="button" onclick="imprimerFicheStock()" class="px-4 py-2 bg-green-600 text-white rounded-md">
                             <i class="fas fa-print mr-1"></i>Imprimer
                         </button>
+                        <?php endif; ?>
                     </div>
                 </form>
             </div>
 
             <?php if ($produit_id && isset($fiche_stock)): ?>
             <!-- Fiche Stock -->
-            <div class="bg-white rounded-lg shadow overflow-hidden">
+            <div class="bg-white rounded-lg shadow overflow-hidden" id="fiche-stock-print">
                 <!-- En-tête -->
                 <div class="bg-gray-800 text-white px-6 py-4">
                     <div class="flex justify-between items-center">
@@ -262,5 +279,11 @@ if ($produit_id) {
             <?php endif; ?>
         </div>
     </div>
+
+    <script>
+        function imprimerFicheStock() {
+            window.print();
+        }
+    </script>
 </body>
 </html>

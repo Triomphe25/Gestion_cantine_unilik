@@ -90,6 +90,7 @@ if (isset($_SESSION['message'])) {
                 <li><a href="../../logout.php" class="block px-4 py-2 hover:bg-gray-700 text-red-300"><i class="fas fa-sign-out-alt mr-2"></i>Déconnexion</a></li>
             </ul>
         </nav>
+         
 
         <!-- Main Content -->
         <div class="flex-1 p-6">
